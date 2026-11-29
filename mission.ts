@@ -70,24 +70,32 @@ namespace mission {
         return false
     }
 
-    function celebrate() {
-        const text = "ミッション クリア！"
+    // どんな はいけいの いろでも 目立つように、くろ地に きいろの 字
+    function label(text: string, w: number): Image {
         const jp = image.getFontForText(text)
-        const w = scene.screenWidth()
-        const h = jp.charHeight + 6
-        const img = image.create(w, h)
-        // どんな はいけいの いろでも 目立つように、くろ地に きいろの 字
+        const img = image.create(w, jp.charHeight + 6)
         img.fill(15)
-        img.drawLine(0, 0, w - 1, 0, 5)
+        img.drawRect(0, 0, w, img.height, 5)
         img.print(text, Math.idiv(w - text.length * jp.charWidth, 2), 3, 5, jp)
-        const banner = sprites.create(img, BannerKind)
+        return img
+    }
+
+    function celebrate() {
+        const banner = sprites.create(label("ミッション クリア！", scene.screenWidth()), BannerKind)
         banner.setFlag(SpriteFlag.RelativeToCamera, true)
         banner.setFlag(SpriteFlag.Ghost, true)
         banner.z = 1000
         banner.left = 0
         banner.bottom = scene.screenHeight()
-        banner.lifespan = 4000
         effects.confetti.startScreenEffect(1500)
         music.play(music.melodyPlayable(music.powerUp), music.PlaybackMode.InBackground)
+        // 5びょう たったら 左下の 小さな しるしに かえて、ずっと のこす（見のがしても わかるように）
+        control.runInParallel(function () {
+            pause(5000)
+            const jp = image.getFontForText("クリア！")
+            banner.setImage(label("クリア！", 4 * jp.charWidth + 8))
+            banner.left = 0
+            banner.bottom = scene.screenHeight()
+        })
     }
 }
