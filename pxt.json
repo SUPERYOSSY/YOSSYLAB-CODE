@@ -7,7 +7,6 @@
     },
     "files": [
         "README.md",
-        "mission.ts",
         "main.ts",
         "skillmap.md",
         "game1-1.md",

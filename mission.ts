@@ -1,13 +1,13 @@
 /**
  * ミッション チェッカー（チュートリアル用。ブロックには 出ません）
  *
- * 各レッスンの かくしコード（```customts）で mission.start(番号) を よびます。
+ * 各レッスンの かくしコード（```customts）で checker.start(番号) を よびます。
  * 子どもが つくった ゲームを 見はって、ミッションが できたら
  * がめんの 下に「ミッション クリア！」を 出します。
  * 判定するのは「ブロックが 入っているか」「スコアが ふえたか」だけで、
  * 絵や アイデアの よしあしは 判定しません。
  */
-namespace mission {
+namespace checker {
     let cleared = false
     const BannerKind = SpriteKind.create()
 

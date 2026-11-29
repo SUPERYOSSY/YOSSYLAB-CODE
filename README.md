@@ -24,15 +24,18 @@ MakeCode Arcade の **標準ブロック** で、小学3年生から ひとり�
 | ファイル | 中身 |
 |---|---|
 | `game1-1.md` 〜 `game1-6.md` | チュートリアル 6本 |
-| `mission.ts` | ミッション チェッカー（ブロックには 出ない）。条件を 満たすと 画面下に「ミッション クリア！」 |
+| `mission.ts` | ミッション チェッカーの 元（ブロックには 出ない）。条件を 満たすと 画面下に「ミッション クリア！」 |
+| `sync-mission.ps1` | `mission.ts` を 各レッスンの かくしコードに 書きこむ スクリプト |
 | `skillmap.md` | 6本を つなぐ スキルマップ |
 | `pxt.json` | MakeCode が 読む 設定（ファイル一覧） |
 | `main.ts` | 空のまま にしておく |
 
 ## しくみ
 
-- 各チュートリアルの かくしコード（```customts）で `mission.start(番号)` を 呼びます。
-- `mission.ts` は 子どもの ゲームを 0.25秒ごとに 見て、条件（スプライトが ある、スコアが ふえた など）を 満たしたら お祝いを 出します。絵や アイデアの よしあしは 判定しません。
+- ミッション チェッカーの 元は `mission.ts`。`sync-mission.ps1` で 各チュートリアルの かくしコード（```customts）に 書きこみ、最後に `checker.start(番号)` を 呼びます。
+  - `mission.ts` を 直したら `powershell -ExecutionPolicy Bypass -File .\sync-mission.ps1` を 実行してから push します
+  - `mission.ts` は `pxt.json` の files に 入れていません。パッケージとして 読ませると、ブラウザに 古い 版が 残った とき レッスン文と チェッカーの 版が ずれるためです
+- チェッカーは 子どもの ゲームを 0.25秒ごとに 見て、条件（スプライトが ある、スコアが ふえた など）を 満たしたら「ミッション クリア！」を 出し、5秒後に 左下の「クリア！」に かわって 残ります。絵や アイデアの よしあしは 判定しません。
 - 変数名は 日本語（`プレイヤー` `たべもの`）。```blockconfig.global で ツールボックスの ブロックの 初期値を そろえています。
 - コード引き継ぎが 効かない とき（前の レッスンを 飛ばした など）は、各レッスンの ```template（前の レッスンの 完成形）から 始まります。
 
@@ -40,7 +43,9 @@ MakeCode Arcade の **標準ブロック** で、小学3年生から ひとり�
 
 公開先: https://github.com/SUPERYOSSY/YOSSYLAB-CODE
 
-1. 直したら push して、新しい タグ（`v0.0.2` など）を つくる。MakeCode は タグ単位で 読み込みます
+1. 直したら push して、新しい タグ（`v0.0.4` など）を つくる。MakeCode は タグ単位で 読み込みます
+   - MakeCode の サーバーに 反映されるまで 数分〜十数分 かかります
+   - 一度 ひらいた ことの ある ブラウザでは、しばらく 前の 版が 使われる ことが あります。スキルマップは 最初に ひらいた ときの 版を おぼえるので、ためす ときは シークレットウィンドウが 確実です
 2. 子どもに わたす URL:
    - スキルマップ: `https://arcade.makecode.com/skillmap#github:SUPERYOSSY/YOSSYLAB-CODE/skillmap`
    - 1本だけ: `https://arcade.makecode.com/#tutorial:https://github.com/SUPERYOSSY/YOSSYLAB-CODE/game1-1`
