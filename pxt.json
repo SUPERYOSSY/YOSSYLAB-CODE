@@ -1,0 +1,25 @@
+{
+    "name": "yossylab-code",
+    "version": "0.0.1",
+    "description": "MakeCode Arcade の 標準ブロックで ゲームづくりを 学ぶ 教材（小学3年生〜）",
+    "dependencies": {
+        "device": "*"
+    },
+    "files": [
+        "README.md",
+        "mission.ts",
+        "main.ts",
+        "skillmap.md",
+        "game1-1.md",
+        "game1-2.md",
+        "game1-3.md",
+        "game1-4.md",
+        "game1-5.md",
+        "game1-6.md"
+    ],
+    "testFiles": [],
+    "supportedTargets": [
+        "arcade"
+    ],
+    "preferredEditor": "tsprj"
+}

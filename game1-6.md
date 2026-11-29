@@ -1,0 +1,220 @@
+# 1-6 じぶんの ゲームに しよう
+
+### @explicitHints true
+
+## ここからは きみの ばん！ @showdialog
+
+まえの レッスンで かんせいした ゲームが、もう 入っているよ。
+
+ここまでは おてほんの とおりに つくって きたね。このレッスンでは、この ゲームを **きみの アイデアで かえて**、**きみだけの ゲーム** に しよう！
+
+このレッスンには **こたえが ない** よ。すきな ように つくってね。
+
+## きょうの ミッション @showdialog
+
+🎯 **ミッション：じぶんの アイデアで かえた ゲームを あそんで、スコア 5 を とろう**
+
+## テーマを きめよう @showdialog
+
+まずは「**だれが なにを あつめる ゲーム？**」を きめよう。たとえば…
+
+- 🐱 **ねこ** が **さかな** を あつめる
+- 🚀 **ロケット** が **ほし** を あつめる
+- 🐝 **はち** が **はな** を あつめる
+- 👻 **おばけ** が **キャンディ** を あつめる
+
+もちろん、じぶんで かんがえた テーマでも OK！
+
+## 絵と いろを かえよう
+
+きめた テーマに あわせて、つぎの 3つを かえよう。
+
+1. **キャラの 絵** … ``||variables(sprites):変数 プレイヤー を Player タイプのスプライト にする||`` の 絵を クリック
+2. **たべものの 絵** … ``||variables(sprites):変数 たべもの を Food タイプのスプライト にする||`` の 絵を クリック
+3. **はいけいの いろ** … ``||scene:背景色を [ ] に設定||`` の いろを クリック
+
+~hint 絵を 1から かきなおすのが たいへんな ときは
+
+絵を かく がめんの **「ギャラリー」** から えらんでも いいよ。ねこや ロケットも あるよ。
+
+hint~
+
+```blocks
+scene.setBackgroundColor(9)
+let プレイヤー = sprites.create(img`
+    . . . . . f f f f f f . . . . .
+    . . . f f 5 5 5 5 5 5 f f . . .
+    . . f 5 5 5 5 5 5 5 5 5 5 f . .
+    . f 5 5 5 5 5 5 5 5 5 5 5 5 f .
+    . f 5 5 5 f 5 5 5 5 f 5 5 5 f .
+    f 5 5 5 5 f 5 5 5 5 f 5 5 5 5 f
+    f 5 5 5 5 5 5 5 5 5 5 5 5 5 5 f
+    f 5 3 3 5 5 5 5 5 5 5 5 3 3 5 f
+    f 5 5 5 5 5 4 4 4 4 5 5 5 5 5 f
+    f 5 5 5 5 5 5 4 4 5 5 5 5 5 5 f
+    . f 5 5 5 5 5 5 5 5 5 5 5 5 f .
+    . f 5 5 5 5 5 5 5 5 5 5 5 5 f .
+    . . f 5 5 5 5 5 5 5 5 5 5 f . .
+    . . . f f 5 5 5 5 5 5 f f . . .
+    . . . . . f f f f f f . . . . .
+    . . . . . . . . . . . . . . . .
+    `, SpriteKind.Player)
+controller.moveSprite(プレイヤー, 200, 200)
+プレイヤー.setStayInScreen(true)
+let たべもの = sprites.create(img`
+    . . . . . . e . . . . .
+    . . . . . e 7 7 . . . .
+    . . . 2 2 e 2 2 . . . .
+    . . 2 2 2 2 2 2 2 2 . .
+    . 2 2 1 2 2 2 2 2 2 2 .
+    . 2 1 2 2 2 2 2 2 2 2 .
+    . 2 2 2 2 2 2 2 2 2 2 .
+    . 2 2 2 2 2 2 2 2 2 2 .
+    . . 2 2 2 2 2 2 2 2 . .
+    . . . 2 2 . . 2 2 . . .
+    `, SpriteKind.Food)
+たべもの.setPosition(130, 30)
+info.startCountdown(20)
+```
+
+## もっと たのしく しよう
+
+ゲームを もっと たのしく する ブロックを 3つ しょうかい するよ。**つかいたい ものだけ** つかってね。
+
+どれも ``||sprites:重なった時||`` ブロックの 中に 入れると、たべた ときに うごくよ。
+
+~hint 🔔 たべた ときに 音を ならす
+
+``||music:音楽||`` から ``||music:play ピコーン！ バックグラウンドで||`` を 入れよう。
+
+▼ を クリックすると、ほかの 音にも かえられるよ。
+
+```blocks
+sprites.onOverlap(SpriteKind.Player, SpriteKind.Food, function (sprite, otherSprite) {
+    info.changeScoreBy(1)
+    otherSprite.setPosition(randint(10, 150), randint(10, 110))
+    music.play(music.melodyPlayable(music.baDing), music.PlaybackMode.InBackground)
+})
+```
+
+hint~
+
+~hint ✨ たべた ときに キラキラ させる
+
+``||sprites:スプライト||`` から ``||sprites:プレイヤー にエフェクト 紙吹雪 をかける||`` を 入れよう。
+
+``プレイヤー`` の ところを ``sprite`` に かえると、たべた キャラが キラキラ するよ。▼ で エフェクトの しゅるいも かえられるよ。
+
+```blocks
+sprites.onOverlap(SpriteKind.Player, SpriteKind.Food, function (sprite, otherSprite) {
+    info.changeScoreBy(1)
+    otherSprite.setPosition(randint(10, 150), randint(10, 110))
+    sprite.startEffect(effects.confetti, 500)
+})
+```
+
+hint~
+
+~hint 🏆 スコアで かちに する
+
+``||info:情報||`` から ``||info:スコアが 10 になった時||`` を **あいている ところ** に おこう。
+
+その 中に、``||game:ゲーム||`` から ``||game:勝ち でゲームを終了する||`` を 入れよう。
+
+スコアが 10 に なると「YOU WIN!」に なるよ。じかん ないに 10 たべられるかな？
+
+```blocks
+info.onScore(10, function () {
+    game.gameOver(true)
+})
+```
+
+hint~
+
+```blocks
+sprites.onOverlap(SpriteKind.Player, SpriteKind.Food, function (sprite, otherSprite) {
+    info.changeScoreBy(1)
+    otherSprite.setPosition(randint(10, 150), randint(10, 110))
+    music.play(music.melodyPlayable(music.baDing), music.PlaybackMode.InBackground)
+    sprite.startEffect(effects.confetti, 500)
+})
+info.onScore(10, function () {
+    game.gameOver(true)
+})
+```
+
+## むずかしさを きめよう
+
+じっさいに あそんでみて、**むずかし すぎず、かんたん すぎない** ように 数字を かえよう。
+
+- ``||info:秒のカウントダウンを開始する||`` の **びょうすう**
+- ``||controller:ボタンで動かす||`` の **速度**
+- ``||info:スコアが 10 になった時||`` の **スコア**
+
+あそんで スコア 5 を とったら **「ミッション クリア！」** だ！
+
+## かんせい！ おめでとう！ @showdialog
+
+🎉 **きみだけの ゲームが かんせい したね！**
+
+この ステージで おぼえた こと：
+
+- **スプライト** … キャラや ものを 出す
+- **x と y** … がめんの ばしょ
+- **イベント** … 「〜したとき」に うごく
+- **ランダム** … サイコロ みたいに きまる 数
+
+ともだちや おうちの 人に、きみの ゲームを あそんで もらおう！
+
+```blockconfig.global
+let プレイヤー = sprites.create(img`.`, SpriteKind.Player)
+controller.moveSprite(プレイヤー)
+プレイヤー.setStayInScreen(true)
+let たべもの = sprites.create(img`.`, SpriteKind.Food)
+```
+
+```template
+scene.setBackgroundColor(7)
+let プレイヤー = sprites.create(img`
+    . . . . . f f f f f f . . . . .
+    . . . f f 5 5 5 5 5 5 f f . . .
+    . . f 5 5 5 5 5 5 5 5 5 5 f . .
+    . f 5 5 5 5 5 5 5 5 5 5 5 5 f .
+    . f 5 5 5 f 5 5 5 5 f 5 5 5 f .
+    f 5 5 5 5 f 5 5 5 5 f 5 5 5 5 f
+    f 5 5 5 5 5 5 5 5 5 5 5 5 5 5 f
+    f 5 3 3 5 5 5 5 5 5 5 5 3 3 5 f
+    f 5 5 5 5 5 4 4 4 4 5 5 5 5 5 f
+    f 5 5 5 5 5 5 4 4 5 5 5 5 5 5 f
+    . f 5 5 5 5 5 5 5 5 5 5 5 5 f .
+    . f 5 5 5 5 5 5 5 5 5 5 5 5 f .
+    . . f 5 5 5 5 5 5 5 5 5 5 f . .
+    . . . f f 5 5 5 5 5 5 f f . . .
+    . . . . . f f f f f f . . . . .
+    . . . . . . . . . . . . . . . .
+    `, SpriteKind.Player)
+controller.moveSprite(プレイヤー, 200, 200)
+プレイヤー.setStayInScreen(true)
+let たべもの = sprites.create(img`
+    . . . . . . e . . . . .
+    . . . . . e 7 7 . . . .
+    . . . 2 2 e 2 2 . . . .
+    . . 2 2 2 2 2 2 2 2 . .
+    . 2 2 1 2 2 2 2 2 2 2 .
+    . 2 1 2 2 2 2 2 2 2 2 .
+    . 2 2 2 2 2 2 2 2 2 2 .
+    . 2 2 2 2 2 2 2 2 2 2 .
+    . . 2 2 2 2 2 2 2 2 . .
+    . . . 2 2 . . 2 2 . . .
+    `, SpriteKind.Food)
+たべもの.setPosition(130, 30)
+info.startCountdown(20)
+sprites.onOverlap(SpriteKind.Player, SpriteKind.Food, function (sprite, otherSprite) {
+    info.changeScoreBy(1)
+    otherSprite.setPosition(randint(10, 150), randint(10, 110))
+})
+```
+
+```customts
+mission.start(6)
+```
