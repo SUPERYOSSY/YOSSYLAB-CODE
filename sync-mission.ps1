@@ -12,10 +12,11 @@ $src = [System.IO.File]::ReadAllText((Join-Path $dir "mission.ts"), $utf8)
 # 先頭の 説明コメント（/** ... */）は 入れない
 $body = ([regex]'(?s)^\s*/\*\*.*?\*/\s*').Replace($src, '', 1).TrimEnd()
 
-foreach ($f in Get-ChildItem (Join-Path $dir "game1-*.md")) {
+# checker.start(番号) が 書いてある .md（レッスン）だけを 書きかえる
+foreach ($f in Get-ChildItem (Join-Path $dir "*.md")) {
     $t = [System.IO.File]::ReadAllText($f.FullName, $utf8)
     $m = [regex]::Match($t, '(?:mission|checker)\.start\((\d+)\)')
-    if (-not $m.Success) { Write-Warning "$($f.Name): checker.start がない"; continue }
+    if (-not $m.Success) { continue }
     $no = $m.Groups[1].Value
     $block = '```customts' + "`n" + $body + "`nchecker.start($no)`n" + '```'
     $t = ([regex]'(?s)```customts\n.*?\n```').Replace($t, $block.Replace('$', '$$'), 1)

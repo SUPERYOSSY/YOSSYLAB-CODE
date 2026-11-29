@@ -10,11 +10,16 @@
 namespace checker {
     let cleared = false
     const BannerKind = SpriteKind.create()
+    // 見はって いる あいだに おぼえて おく こと
+    let seenEnemies: number[] = []   // これまでに 出てきた てきの 番号
+    let maxLife = 0                  // いちばん 多かった ときの ライフ
+    let minEnemyVy = 9999            // てきの 下むきの 速さの いちばん 小さい 値
 
     //% blockHidden=true
     export function start(no: number) {
         game.onUpdateInterval(250, function () {
             if (cleared) return
+            observe()
             if (check(no)) {
                 cleared = true
                 celebrate()
@@ -33,6 +38,19 @@ namespace checker {
             for (let y = 0; y < img.height; y++)
                 if (img.getPixel(x, y) != 0) return true
         return false
+    }
+
+    function observe() {
+        for (const e of sprites.allOfKind(SpriteKind.Enemy)) {
+            if (seenEnemies.indexOf(e.id) < 0) seenEnemies.push(e.id)
+            if (e.vy > 0 && e.vy < minEnemyVy) minEnemyVy = e.vy
+        }
+        // info.life() は ライフを 使って いないと 3 を 入れて しまうので、hasLife() で たしかめてから 読む
+        if (info.hasLife()) maxLife = Math.max(maxLife, info.life())
+    }
+
+    function lifeLeft(): boolean {
+        return !info.hasLife() || info.life() > 0
     }
 
     function atEdge(s: Sprite): boolean {
@@ -66,6 +84,48 @@ namespace checker {
         if (no == 6) {
             // じぶんの ゲームで スコア 5 いじょう
             return info.score() >= 5
+        }
+        // ---- ステージ2 よけゲーム ----
+        if (no == 21) {
+            // 絵を かいた てきが、かべで はねかえりながら うごいている
+            for (const e of sprites.allOfKind(SpriteKind.Enemy)) {
+                if (isDrawn(e.image) && (e.vx != 0 || e.vy != 0)
+                    && (e.flags & SpriteFlag.BounceOnWall) != 0) return true
+            }
+            return false
+        }
+        if (no == 22) {
+            // ライフを つかっていて、てきに ぶつかって ライフが へった
+            return info.hasLife() && info.life() < maxLife
+        }
+        if (no == 23) {
+            // てきが 3びき いじょう 出てきた
+            return seenEnemies.length >= 3
+        }
+        if (no == 24) {
+            // てきが 出る ゲームで、ライフが のこった まま スコア 10
+            return info.score() >= 10 && seenEnemies.length >= 3 && lifeLeft()
+        }
+        // ---- チャレンジ1 シューティング（高学年）----
+        if (no == 101) {
+            // ボタンで ビームを 発射した
+            return sprites.allOfKind(SpriteKind.Projectile).length > 0
+        }
+        if (no == 102) {
+            // メテオが 3つ いじょう 出てきて、ビームで 5こ こわした
+            return seenEnemies.length >= 3 && info.score() >= 5
+        }
+        if (no == 103) {
+            // スコア 10 いじょうで、さいしょより 速い メテオが 出てきた（レベルアップ）
+            if (info.score() < 10) return false
+            for (const e of sprites.allOfKind(SpriteKind.Enemy)) {
+                if (e.vy > minEnemyVy) return true
+            }
+            return false
+        }
+        if (no == 104) {
+            // じぶんの シューティングで、ライフが のこった まま スコア 15
+            return info.score() >= 15 && seenEnemies.length >= 3 && lifeLeft()
         }
         return false
     }

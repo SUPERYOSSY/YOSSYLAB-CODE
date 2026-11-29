@@ -62,3 +62,44 @@
 * type: tutorial
 * url: https://github.com/SUPERYOSSY/YOSSYLAB-CODE/game1-6
 * tags: つくる
+* next: game2-1
+
+## stage2
+
+* name: ステージ2 よけゲーム
+* description: てきを よけながら あつめる ゲームに しよう。速度・ライフ・くりかえしを おぼえるよ。
+
+### game2-1
+
+* name: 2-1 てきを だそう
+* description: かってに うごいて、かべで はねかえる てきを 出そう
+* type: tutorial
+* url: https://github.com/SUPERYOSSY/YOSSYLAB-CODE/game2-1
+* tags: 速度
+* next: game2-2
+
+### game2-2
+
+* name: 2-2 ぶつかったら ライフが へる
+* description: てきに ぶつかったら ライフが へる ように しよう
+* type: tutorial
+* url: https://github.com/SUPERYOSSY/YOSSYLAB-CODE/game2-2
+* tags: ライフ
+* next: game2-3
+
+### game2-3
+
+* name: 2-3 てきを どんどん 出そう
+* description: 2びょう ごとに あたらしい てきが 出てくる ように しよう
+* type: tutorial
+* url: https://github.com/SUPERYOSSY/YOSSYLAB-CODE/game2-3
+* tags: くりかえし
+* next: game2-4
+
+### game2-4
+
+* name: 2-4 じぶんの よけゲームに しよう
+* description: こたえは ない！ きみの アイデアで よけゲームを かえよう
+* type: tutorial
+* url: https://github.com/SUPERYOSSY/YOSSYLAB-CODE/game2-4
+* tags: つくる
