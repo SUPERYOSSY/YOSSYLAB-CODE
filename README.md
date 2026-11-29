@@ -73,6 +73,8 @@ MakeCode Arcade の **標準ブロック** で、小学3年生から ひとり�
 1. 直したら push して、新しい タグ（`v0.0.4` など）を つくる。MakeCode は タグ単位で 読み込みます
    - MakeCode の サーバーに 反映されるまで 数分〜十数分 かかります
    - 一度 ひらいた ことの ある ブラウザでは、しばらく 前の 版が 使われる ことが あります。スキルマップは 最初に ひらいた ときの 版を おぼえるので、ためす ときは シークレットウィンドウが 確実です
+   - タグを つけても スキルマップが 前の 版の ままの ときは、ブラウザで `https://www.makecode.com/api/gh/SUPERYOSSY/YOSSYLAB-CODE/refs?nocache=1` を 1回 ひらくと、MakeCode が 新しい タグを 読み直します（大文字の リポジトリ名で ひらくのが ポイント）
+   - スキルマップでは、ちがう パス（`## ...`）の レッスンを `next` で つなげられません。つづけて すすめたい レッスンは 同じ パスに 入れます
 2. 子どもに わたす URL:
    - スキルマップ（ステージ1・2）: `https://arcade.makecode.com/skillmap#github:SUPERYOSSY/YOSSYLAB-CODE/skillmap`
    - スキルマップ（チャレンジ編・高学年）: `https://arcade.makecode.com/skillmap#github:SUPERYOSSY/YOSSYLAB-CODE/skillmap-challenge`
