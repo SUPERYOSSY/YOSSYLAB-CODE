@@ -101,9 +101,9 @@ hint~
 
 ~hint ✨ たべた ときに キラキラ させる
 
-``||sprites:スプライト||`` から ``||sprites:プレイヤー にエフェクト 紙吹雪 をかける||`` を 入れよう。
+``||sprites:スプライト||`` から ``||sprites:sprite にエフェクト 紙吹雪 をかける||`` を 入れよう。
 
-``プレイヤー`` の ところを ``sprite`` に かえると、たべた キャラが キラキラ するよ。▼ で エフェクトの しゅるいも かえられるよ。
+``sprite`` は たべた キャラの ことだよ。たべた しゅんかんに キャラが キラキラ するよ。▼ で エフェクトの しゅるいも かえられるよ。
 
 ```blocks
 sprites.onOverlap(SpriteKind.Player, SpriteKind.Food, function (sprite, otherSprite) {
@@ -205,6 +205,12 @@ let たべもの = sprites.create(img`
     . . . . . . . . . . . . . . . .
     . . . . . . . . . . . . . . . .
     `, SpriteKind.Food)
+let otherSprite: Sprite = null
+sprites.onOverlap(SpriteKind.Player, SpriteKind.Food, function (sprite, otherSprite) {
+})
+otherSprite.setPosition(0, 0)
+let sprite: Sprite = null
+sprite.startEffect(effects.confetti, 500)
 ```
 
 ```template

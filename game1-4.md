@@ -142,9 +142,10 @@ let たべもの = sprites.create(img`
     . . . . . . . . . . . . . . . .
     . . . . . . . . . . . . . . . .
     `, SpriteKind.Food)
+let otherSprite: Sprite = null
 sprites.onOverlap(SpriteKind.Player, SpriteKind.Food, function (sprite, otherSprite) {
-    otherSprite.destroy()
 })
+otherSprite.destroy()
 ```
 
 ```template
