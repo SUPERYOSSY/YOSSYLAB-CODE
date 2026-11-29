@@ -58,9 +58,9 @@ game.onUpdateInterval(2000, function () {
         . c . . . c . . . . c . . . c .
         . . . . . . . . . . . . . . . .
         `, SpriteKind.Enemy)
+    てき.setPosition(randint(10, 150), 10)
     てき.setVelocity(randint(-60, 60), randint(20, 60))
     てき.setBounceOnWall(true)
-    てき.setPosition(randint(10, 150), 10)
 })
 ```
 
@@ -134,7 +134,7 @@ sprites.onOverlap(SpriteKind.Player, SpriteKind.Enemy, function (sprite, otherSp
 
 じっさいに あそんでみて、**むずかし すぎず、かんたん すぎない** ように 数字を かえよう。
 
-- ``||game:更新間隔 2000 ミリ秒ごと||`` の **ミリびょう** … てきが 出てくる かんかく
+- ``||game:ゲームが更新された時 2000 ミリ秒毎||`` の **ミリびょう** … てきが 出てくる かんかく
 - ``||sprites:てき の速度を vx 50 vy 50 にする||`` の **vx と vy** … てきの はやさ
 - ``||info:ライフを 3 にする||`` の **数** … さいしょの ハートの 数
 
@@ -148,7 +148,7 @@ sprites.onOverlap(SpriteKind.Player, SpriteKind.Enemy, function (sprite, otherSp
 
 - **速度（vx と vy）** … かってに うごく スプライト
 - **ライフ** … へったら ゲームオーバー
-- **更新間隔** … なんども くりかえし うごく ブロック
+- **ゲームが更新された時（〜ミリ秒毎）** … なんども くりかえし うごく ブロック
 
 ともだちに あそんで もらって、何点 とれるか きいてみよう！
 
@@ -224,9 +224,9 @@ game.onUpdateInterval(2000, function () {
         . c . . . c . . . . c . . . c .
         . . . . . . . . . . . . . . . .
         `, SpriteKind.Enemy)
+    てき.setPosition(randint(10, 150), 10)
     てき.setVelocity(50, 50)
     てき.setBounceOnWall(true)
-    てき.setPosition(randint(10, 150), 10)
 })
 ```
 

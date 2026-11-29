@@ -29,7 +29,7 @@ info.setLife(3)
 
 使うブロックは次の 4つです。どう組み合わせればよいか、考えてから作ってみよう。
 
-- ``||game:更新間隔 500 ミリ秒ごと||``
+- ``||game:ゲームが更新された時 500 ミリ秒毎||``
 - ``||variables(sprites):変数 メテオ を Enemy タイプのスプライト にする||``（絵もかこう）
 - ``||sprites:メテオ の位置を x y にする||``
 - ``||sprites:メテオ の速度を vx 50 vy 50 にする||``
@@ -74,7 +74,7 @@ game.onUpdateInterval(1000, function () {
 
 ## 自動で消える設定
 
-``||sprites:スプライト||`` の ``||sprites:メテオ の 自動的に破棄 を オン にする||`` を、メテオの速度のブロックの **下** に入れよう。
+``||sprites:スプライト||`` の ``||sprites:メテオ の 自動的に破壊 を オン||`` を、メテオの速度のブロックの **下** に入れよう。
 
 ```blocks
 let メテオ: Sprite = null
@@ -101,20 +101,21 @@ game.onUpdateInterval(1000, function () {
 
 ## ビームが当たったら
 
-ビームがメテオに当たったら、**両方を消して、スコアを 1 増やす** ようにします。
+ビームがメテオに当たったら、**メテオを消して、スコアを 1 増やす** ようにします。
 
 ``||sprites:重なった時||`` のブロックを使います。**どのタイプ** と **どのタイプ** が重なった時にすればよいでしょう？
 
 ~hint 答え合わせ
 
 - ビームは **Projectile**（発射体）タイプ、メテオは **Enemy** タイプです
-- ``sprite`` が **ビーム**、``otherSprite`` が **メテオ** になります。両方を ``||sprites:破壊する||`` で消そう
+- 当たったメテオは ``otherSprite`` です。``||sprites:otherSprite を破壊する||`` で消そう
+
+ビームは消さないので、1発で何個もメテオを うちぬけます。
 
 hint~
 
 ```blocks
 sprites.onOverlap(SpriteKind.Projectile, SpriteKind.Enemy, function (sprite, otherSprite) {
-    sprite.destroy()
     otherSprite.destroy()
     info.changeScoreBy(1)
 })
@@ -124,7 +125,7 @@ sprites.onOverlap(SpriteKind.Projectile, SpriteKind.Enemy, function (sprite, oth
 
 メテオが **ロケット** にぶつかったら、**ライフを 1 減らして、メテオを消す** ようにしよう。
 
-さっきと同じように、どのタイプとどのタイプが重なった時か考えて作ってみよう。がめんを揺らす ``||scene:カメラを揺らす||`` を入れると、ぶつかったことがよくわかります。
+さっきと同じように、どのタイプとどのタイプが重なった時か考えて作ってみよう。画面を揺らす ``||scene:カメラを 4 ピクセルで 500 ミリ秒間揺らす||`` を入れると、ぶつかったことがよくわかります。
 
 ```blockconfig.local
 sprites.onOverlap(SpriteKind.Player, SpriteKind.Enemy, function (sprite, otherSprite) {
@@ -178,8 +179,6 @@ let メテオ = sprites.create(img`
 メテオ.setFlag(SpriteFlag.AutoDestroy, true)
 sprites.onOverlap(SpriteKind.Projectile, SpriteKind.Enemy, function (sprite, otherSprite) {
 })
-let sprite: Sprite = null
-sprite.destroy()
 let otherSprite: Sprite = null
 otherSprite.destroy()
 info.changeLifeBy(-1)

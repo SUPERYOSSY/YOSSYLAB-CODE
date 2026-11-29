@@ -39,7 +39,7 @@ info.setLife(3)
 
 ステージ1で、キャラが たべものに **さわった とき** に うごく ブロックを つかったね。こんどは **てきに さわった とき** だよ。
 
-``||sprites:スプライト||`` から ``||sprites:Player タイプの sprite が Enemy タイプのスプライト otherSprite と重なった時||`` を ドラッグして、**あいている ところ** に おこう。
+``||sprites:スプライト||`` から ``||sprites:Player タイプの スプライト が Enemy タイプのスプライト otherSprite と重なった時||`` を ドラッグして、**あいている ところ** に おこう。
 
 ~hint たべものの ブロックと どこが ちがうの？
 
@@ -87,7 +87,7 @@ sprites.onOverlap(SpriteKind.Player, SpriteKind.Enemy, function (sprite, otherSp
 
 ぶつかった ことが よく わかる ように、がめんを **ぐらぐら** ゆらそう！
 
-``||scene:シーン||`` から ``||scene:カメラを揺らす||`` を ドラッグして、``||sprites:otherSprite を破壊する||`` の **下** に つなげよう。
+``||scene:シーン||`` から ``||scene:カメラを 4 ピクセルで 500 ミリ秒間揺らす||`` を ドラッグして、``||sprites:otherSprite を破壊する||`` の **下** に つなげよう。
 
 ```blocks
 sprites.onOverlap(SpriteKind.Player, SpriteKind.Enemy, function (sprite, otherSprite) {
@@ -175,6 +175,7 @@ let てき = sprites.create(img`
     . c . . . c . . . . c . . . c .
     . . . . . . . . . . . . . . . .
     `, SpriteKind.Enemy)
+てき.setPosition(20, 20)
 てき.setVelocity(50, 50)
 てき.setBounceOnWall(true)
 sprites.onOverlap(SpriteKind.Player, SpriteKind.Food, function (sprite, otherSprite) {

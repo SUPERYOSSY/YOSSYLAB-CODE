@@ -74,13 +74,13 @@ let てき = sprites.create(img`
     `, SpriteKind.Enemy)
 ```
 
-## かってに うごく てき
+## てきの ばしょを きめよう
 
-キャラは やじるしキーで うごかしたね。てきは **じぶんで かってに うごいて** ほしい。
+てきも キャラも、さいしょは **がめんの まんなか** に 出てくるよ。これだと、キャラと てきが かさなって しまうね。
 
-それには **速度（そくど）** を つかうよ。
+``||sprites:スプライト||`` から ``||sprites:てき の位置を x y にする||`` を ドラッグして、てきの ブロックの **すぐ下** に つなげよう。
 
-``||sprites:スプライト||`` から ``||sprites:てき の速度を vx 50 vy 50 にする||`` を ドラッグして、てきの ブロックの **すぐ下** に つなげよう。
+x を **20**、y を **20** に して、てきを **左上** に おこう。
 
 ```blocks
 let てき = sprites.create(img`
@@ -101,6 +101,37 @@ let てき = sprites.create(img`
     . c . . . c . . . . c . . . c .
     . . . . . . . . . . . . . . . .
     `, SpriteKind.Enemy)
+てき.setPosition(20, 20)
+```
+
+## かってに うごく てき
+
+キャラは やじるしキーで うごかしたね。てきは **じぶんで かってに うごいて** ほしい。
+
+それには **速度（そくど）** を つかうよ。
+
+``||sprites:スプライト||`` から ``||sprites:てき の速度を vx 50 vy 50 にする||`` を ドラッグして、位置の ブロックの **すぐ下** に つなげよう。
+
+```blocks
+let てき = sprites.create(img`
+    . . . . . c c c c c c . . . . .
+    . . . c c c c c c c c c c . . .
+    . . c c c c c c c c c c c c . .
+    . c c c c c c c c c c c c c c .
+    . c c 1 1 1 c c c c 1 1 1 c c .
+    c c c 1 f f c c c c 1 f f c c c
+    c c c 1 f f c c c c 1 f f c c c
+    c c c c c c c c c c c c c c c c
+    c c c c c c 2 2 2 2 c c c c c c
+    c c c c c c c 2 2 c c c c c c c
+    c c c c c c c c c c c c c c c c
+    c c c c c c c c c c c c c c c c
+    c c c c c c c c c c c c c c c c
+    c c c . c c c . . c c c . c c c
+    . c . . . c . . . . c . . . c .
+    . . . . . . . . . . . . . . . .
+    `, SpriteKind.Enemy)
+てき.setPosition(20, 20)
 てき.setVelocity(50, 50)
 ```
 
@@ -117,7 +148,7 @@ let てき = sprites.create(img`
 
 てきが **かべで はねかえる** ように しよう。
 
-``||sprites:スプライト||`` から ``||sprites:てき を壁で跳ね返らせるかどうかを オン に設定する||`` を ドラッグして、速度の ブロックの **すぐ下** に つなげよう。
+``||sprites:スプライト||`` から ``||sprites:てき を壁で跳ね返すかどうかを オン に設定する||`` を ドラッグして、速度の ブロックの **すぐ下** に つなげよう。
 
 ```blocks
 let てき = sprites.create(img`
@@ -138,6 +169,7 @@ let てき = sprites.create(img`
     . c . . . c . . . . c . . . c .
     . . . . . . . . . . . . . . . .
     `, SpriteKind.Enemy)
+てき.setPosition(20, 20)
 てき.setVelocity(50, 50)
 てき.setBounceOnWall(true)
 ```
@@ -179,6 +211,7 @@ let てき = sprites.create(img`
     . . . . . . . . . . . . . . . .
     . . . . . . . . . . . . . . . .
     `, SpriteKind.Enemy)
+てき.setPosition(20, 20)
 てき.setVelocity(50, 50)
 てき.setBounceOnWall(true)
 ```

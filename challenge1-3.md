@@ -26,11 +26,12 @@
 
 ## レベルの変数を作ろう
 
-``||variables:変数||`` の ``||variables:変数 レベル を 1 にする||`` を、``||info:ライフを 3 にする||`` の **すぐ下** に入れよう。
+1. ``||variables:変数||`` の **「変数を追加する...」** ボタンを押して、名前に **レベル** と入力しよう
+2. できた ``||variables:変数 レベル を 0 にする||`` を、``||info:ライフを 3 にする||`` の **すぐ下** に入れて、**0** を **1** に変えよう
 
-~hint 「レベル」が見つからないときは
+~hint ブロックの名前が「レベル」になっていないときは
 
-``||variables:変数||`` の **「変数を作成する」** ボタンを押して、名前に **レベル** と入力しよう。
+ブロックの変数名の ▼ を押して、**レベル** を選ぼう。
 
 hint~
 
@@ -50,7 +51,7 @@ let レベル = 1
 
 30、60、90… は **レベル × 30** です。
 
-``||math:計算||`` の ``||math:0 × 0||`` を vy にはめこみ、左に ``||variables:レベル||``、右に **30** を入れよう。
+``||math:計算||`` の ``||math:0 ✕ 0||`` を vy にはめこみ、左に ``||variables:レベル||``、右に **30** を入れよう。
 
 ```blocks
 let レベル = 0
@@ -92,7 +93,6 @@ hint~
 
 ```blocks
 sprites.onOverlap(SpriteKind.Projectile, SpriteKind.Enemy, function (sprite, otherSprite) {
-    sprite.destroy()
     otherSprite.destroy()
     info.changeScoreBy(1)
     if (true) {
@@ -107,18 +107,17 @@ sprites.onOverlap(SpriteKind.Projectile, SpriteKind.Enemy, function (sprite, oth
 使うのは次の 3つです。
 
 - ``||logic:論理||`` の ``||logic:0 = 0||``
-- ``||math:計算||`` の ``||math:0 ÷ 1 のあまり||``
+- ``||math:計算||`` の ``||math:0 ÷ 1 の余り||``
 - ``||info:情報||`` の ``||info:スコア||``
 
 ~hint 答え合わせ
 
-``||logic:0 = 0||`` の左に ``||math:0 ÷ 1 のあまり||`` を入れ、その中に ``||info:スコア||`` と **10** を入れます。右は **0** のままです。
+``||logic:0 = 0||`` の左に ``||math:0 ÷ 1 の余り||`` を入れ、その中に ``||info:スコア||`` と **10** を入れます。右は **0** のままです。
 
 hint~
 
 ```blocks
 sprites.onOverlap(SpriteKind.Projectile, SpriteKind.Enemy, function (sprite, otherSprite) {
-    sprite.destroy()
     otherSprite.destroy()
     info.changeScoreBy(1)
     if (info.score() % 10 == 0) {
@@ -131,12 +130,11 @@ sprites.onOverlap(SpriteKind.Projectile, SpriteKind.Enemy, function (sprite, oth
 ``||logic:もし||`` の **中** に、次の 2つを入れよう。
 
 - ``||variables:変数 レベル を 1 だけ増やす||``
-- ``||game:ゲーム||`` の ``||game:スプラッシュ画面||``（文字を **レベルアップ！** にする）
+- ``||game:ゲーム||`` の ``||game:タイトル " " を表示する||``（文字を **レベルアップ！** にする）
 
 ```blocks
 let レベル = 0
 sprites.onOverlap(SpriteKind.Projectile, SpriteKind.Enemy, function (sprite, otherSprite) {
-    sprite.destroy()
     otherSprite.destroy()
     info.changeScoreBy(1)
     if (info.score() % 10 == 0) {
@@ -209,7 +207,6 @@ controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
         `, ロケット, 0, -100)
 })
 sprites.onOverlap(SpriteKind.Projectile, SpriteKind.Enemy, function (sprite, otherSprite) {
-    sprite.destroy()
     otherSprite.destroy()
     info.changeScoreBy(1)
 })

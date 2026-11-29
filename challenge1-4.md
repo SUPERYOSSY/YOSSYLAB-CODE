@@ -31,7 +31,7 @@
 
 ~hint 🌌 背景を星空にする
 
-``||scene:シーン||`` の **エフェクト** にある ``||scene:星空 エフェクトを開始||`` を ``||loops(noclick):最初だけ||`` に入れると、背景に星が流れます。
+``||scene:シーン||`` の ``||scene:画面エフェクト 紙吹雪 を開始||`` を ``||loops(noclick):最初だけ||`` に入れて、▼ で **星空** を選ぶと、背景に星が流れます。
 
 ```blocks
 effects.starField.startScreenEffect()
@@ -41,11 +41,10 @@ hint~
 
 ~hint 💥 爆発しながら消える
 
-ビームがメテオに当たったときの ``||sprites:otherSprite を破壊する||`` の **＋** を押すと、消えるときのエフェクトを選べます。**炎** にすると、爆発したように見えます。
+ビームがメテオに当たったときの ``||sprites:otherSprite を破壊する||`` の **＋** を押すと、消えるときのエフェクトを選べます。**火** にすると、爆発したように見えます。
 
 ```blocks
 sprites.onOverlap(SpriteKind.Projectile, SpriteKind.Enemy, function (sprite, otherSprite) {
-    sprite.destroy()
     otherSprite.destroy(effects.fire, 200)
     info.changeScoreBy(1)
 })
@@ -212,7 +211,6 @@ controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
         `, ロケット, 0, -100)
 })
 sprites.onOverlap(SpriteKind.Projectile, SpriteKind.Enemy, function (sprite, otherSprite) {
-    sprite.destroy()
     otherSprite.destroy()
     info.changeScoreBy(1)
     if (info.score() % 10 == 0) {
