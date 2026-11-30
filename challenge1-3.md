@@ -244,6 +244,17 @@ namespace checker {
     let seenEnemies: number[] = []   // これまでに 出てきた てきの 番号
     let maxLife = 0                  // いちばん 多かった ときの ライフ
     let minEnemyVy = 9999            // てきの 下むきの 速さの いちばん 小さい 値
+    // チャレンジ2（ジャンプアクション）
+    let jumped = false               // プレイヤーが 上に とんだ ことが ある
+    let landed = false               // とんだ あとに 地面（画面の 下）に もどった
+    let seenAir = false              // 空中の てきが 出た
+    let seenGround = false           // 地面の てきが 出た
+    // チャレンジ3（ボスバトル）
+    let bossHits = 0                 // ボスに 当たって 消えた ビームの 数
+    let shotIds: number[] = []       // 前の フレームに あった ビーム
+    let shotNear: boolean[] = []     // そのビームが ボスに ふれて いたか
+    let bulletIds: number[] = []     // これまでに 出てきた てきの弾
+    let maxSpread = 0                // 同時に 出ていた てきの弾の 向きの 種類
 
     //% blockHidden=true
     export function start(no: number) {
@@ -252,9 +263,49 @@ namespace checker {
             observe()
             if (check(no)) {
                 cleared = true
-                celebrate()
+                // チャレンジ2 は 主人公が 左下に いるので、上に 出す
+                celebrate(no >= 200 && no < 300)
             }
         })
+        // ビームが ボスに 当たって 消えたかは、毎フレーム 見ないと わからない
+        if (no >= 300) game.onUpdate(function () {
+            if (!cleared) watchShots()
+        })
+    }
+
+    // 大きい（はば 24 いじょう）てき を ボスと みなす
+    function boss(): Sprite {
+        for (const e of sprites.allOfKind(SpriteKind.Enemy)) {
+            if (e.width >= 24) return e
+        }
+        return null
+    }
+
+    // ビームが ボスに ふれた まま 消えたら「当たった」と 数える
+    function watchShots() {
+        const b = boss()
+        const ids: number[] = []
+        const near: boolean[] = []
+        for (const s of sprites.allOfKind(SpriteKind.Projectile)) {
+            ids.push(s.id)
+            near.push(!!b && s.right >= b.left - 6 && s.left <= b.right + 6
+                && s.bottom >= b.top - 6 && s.top <= b.bottom + 6)
+        }
+        for (let i = 0; i < shotIds.length; i++) {
+            if (shotNear[i] && ids.indexOf(shotIds[i]) < 0) bossHits++
+        }
+        shotIds = ids
+        shotNear = near
+    }
+
+    // 自分で 作った 種類（SpriteKind.create）の スプライトを「てきの弾」と みなす
+    function bullets(): Sprite[] {
+        const list: Sprite[] = []
+        for (let k = 1000; k < 1020; k++) {
+            if (k == BannerKind) continue
+            for (const s of sprites.allOfKind(k)) list.push(s)
+        }
+        return list
     }
 
     function firstOf(kind: number): Sprite {
@@ -277,6 +328,23 @@ namespace checker {
         }
         // info.life() は ライフを 使って いないと 3 を 入れて しまうので、hasLife() で たしかめてから 読む
         if (info.hasLife()) maxLife = Math.max(maxLife, info.life())
+        // チャレンジ2: ジャンプと 着地、空中・地面の てき
+        const p = firstOf(SpriteKind.Player)
+        if (p && p.ay > 0) {
+            if (p.vy < -50) jumped = true
+            else if (jumped && p.bottom >= scene.screenHeight() - 1) landed = true
+        }
+        for (const e of sprites.allOfKind(SpriteKind.Enemy)) {
+            if (e.y < scene.screenHeight() - 20) seenAir = true
+            else seenGround = true
+        }
+        // チャレンジ3: てきの弾
+        const vxs: number[] = []
+        for (const s of bullets()) {
+            if (bulletIds.indexOf(s.id) < 0) bulletIds.push(s.id)
+            if (vxs.indexOf(s.vx) < 0) vxs.push(s.vx)
+        }
+        maxSpread = Math.max(maxSpread, vxs.length)
     }
 
     function lifeLeft(): boolean {
@@ -357,6 +425,40 @@ namespace checker {
             // じぶんの シューティングで、ライフが のこった まま スコア 15
             return info.score() >= 15 && seenEnemies.length >= 3 && lifeLeft()
         }
+        // ---- チャレンジ2 ジャンプアクション（高学年）----
+        if (no == 201) {
+            // 重力（ay）を つけて、ジャンプして 着地した
+            return landed
+        }
+        if (no == 202) {
+            // 障害物が 3つ いじょう 出てきて、スコア 5（5びょう 生きのこった）
+            return seenEnemies.length >= 3 && info.score() >= 5
+        }
+        if (no == 203) {
+            // 地面と 空中の 2しゅるいの 障害物が 出てきて、スコア 10
+            return seenAir && seenGround && info.score() >= 10
+        }
+        if (no == 204) {
+            // じぶんの ジャンプアクションで スコア 20
+            return seenEnemies.length >= 5 && info.score() >= 20
+        }
+        // ---- チャレンジ3 ボスバトル（高学年）----
+        if (no == 301) {
+            // ボスに ビームを 3かい 当てた
+            return bossHits >= 3
+        }
+        if (no == 302) {
+            // ボスの 弾（自分で 作った 種類）に 当たって ライフが へった
+            return bulletIds.length >= 1 && info.hasLife() && info.life() < maxLife
+        }
+        if (no == 303) {
+            // てきの弾が 3つ いじょうの 向きに 同時に 飛んだ（弾幕）
+            return maxSpread >= 3
+        }
+        if (no == 304) {
+            // じぶんの ボスバトルで、ライフを のこして ボスに 8かい 当てた
+            return bossHits >= 8 && bulletIds.length >= 1 && lifeLeft()
+        }
         return false
     }
 
@@ -370,22 +472,29 @@ namespace checker {
         return img
     }
 
-    function celebrate() {
+    function celebrate(atTop: boolean) {
         const banner = sprites.create(label("ミッション クリア！", scene.screenWidth()), BannerKind)
         banner.setFlag(SpriteFlag.RelativeToCamera, true)
         banner.setFlag(SpriteFlag.Ghost, true)
         banner.z = 1000
         banner.left = 0
-        banner.bottom = scene.screenHeight()
+        if (atTop) banner.top = 0
+        else banner.bottom = scene.screenHeight()
         effects.confetti.startScreenEffect(1500)
         music.play(music.melodyPlayable(music.powerUp), music.PlaybackMode.InBackground)
-        // 5びょう たったら 左下の 小さな しるしに かえて、ずっと のこす（見のがしても わかるように）
+        // 5びょう たったら 小さな しるしに かえて、ずっと のこす（見のがしても わかるように）
+        // ふだんは 左下、atTop の ときは 上の まんなか
         control.runInParallel(function () {
             pause(5000)
             const jp = image.getFontForText("クリア！")
             banner.setImage(label("クリア！", 4 * jp.charWidth + 8))
-            banner.left = 0
-            banner.bottom = scene.screenHeight()
+            if (atTop) {
+                banner.x = scene.screenWidth() / 2
+                banner.top = 0
+            } else {
+                banner.left = 0
+                banner.bottom = scene.screenHeight()
+            }
         })
     }
 }

@@ -23,7 +23,15 @@
         "challenge1-1.md",
         "challenge1-2.md",
         "challenge1-3.md",
-        "challenge1-4.md"
+        "challenge1-4.md",
+        "challenge2-1.md",
+        "challenge2-2.md",
+        "challenge2-3.md",
+        "challenge2-4.md",
+        "challenge3-1.md",
+        "challenge3-2.md",
+        "challenge3-3.md",
+        "challenge3-4.md"
     ],
     "testFiles": [],
     "supportedTargets": [
