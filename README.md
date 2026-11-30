@@ -75,7 +75,11 @@ MakeCode Arcade の **標準ブロック** で、小学3年生から ひとり�
    - 一度 ひらいた ことの ある ブラウザでは、しばらく 前の 版が 使われる ことが あります。スキルマップは 最初に ひらいた ときの 版を おぼえるので、ためす ときは シークレットウィンドウが 確実です
    - タグを つけても スキルマップが 前の 版の ままの ときは、ブラウザで `https://www.makecode.com/api/gh/SUPERYOSSY/YOSSYLAB-CODE/refs?nocache=1` を 1回 ひらくと、MakeCode が 新しい タグを 読み直します（大文字の リポジトリ名で ひらくのが ポイント）
    - スキルマップでは、ちがう パス（`## ...`）の レッスンを `next` で つなげられません。つづけて すすめたい レッスンは 同じ パスに 入れます
-2. 子どもに わたす URL:
+   - レッスン本文は `cdn.makecode.com/api/ghtutorial/SUPERYOSSY/YOSSYLAB-CODE/<レッスン名>?cdn=日付` から 読まれます。その日に 一度 ひらかれた レッスンは、CDN に 古い 版が 残る ことが あり、日付が かわる（日本時間 朝9時）と 新しく なります。すぐ ためしたい ときは URL の リポジトリ名を 小文字に する（`https://arcade.makecode.com/?skipgithubcache=1#tutorial:https://github.com/superyossy/yossylab-code/challenge1-1`）と、別の キャッシュに なるので 新しい 版が 読めます
+   - ブラウザも レッスン本文を 1時間 おぼえます。URL に `?skipgithubcache=1` を つけると、ブラウザの キャッシュを 使わずに 読みます
+   - 前の 版で はじめた プロジェクトは、かくしコードも 前の 版の まま です。レッスンを 直したら、ためす ときは レッスンを 最初から ひらき直します
+2. `sync-mission.ps1` は UTF-8（BOM つき）で 保存します。BOM が ないと Windows PowerShell 5.1 が Shift_JIS として 読み、日本語の コメントが 次の 行を のみこんで、かくしコードが 空に なります（v0.0.6・v0.0.7 で 実際に おきて、全レッスンが「このプロジェクトを動かすことができませんでした」に なりました。v0.0.8 で 修正）
+3. 子どもに わたす URL:
    - スキルマップ（ステージ1・2）: `https://arcade.makecode.com/skillmap#github:SUPERYOSSY/YOSSYLAB-CODE/skillmap`
    - スキルマップ（チャレンジ編・高学年）: `https://arcade.makecode.com/skillmap#github:SUPERYOSSY/YOSSYLAB-CODE/skillmap-challenge`
    - 1本だけ: `https://arcade.makecode.com/#tutorial:https://github.com/SUPERYOSSY/YOSSYLAB-CODE/game1-1`（最後を `game2-3` や `challenge1-2` に かえる）
