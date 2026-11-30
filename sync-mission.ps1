@@ -1,4 +1,4 @@
-# mission.ts の 中身を、各レッスン（game1-*.md）の ```customts に 書きこむ。
+﻿# mission.ts の 中身を、各レッスン（game1-*.md）の ```customts に 書きこむ。
 # mission.ts を 直したら、これを 実行してから push する。
 #   powershell -ExecutionPolicy Bypass -File .\sync-mission.ps1
 #
