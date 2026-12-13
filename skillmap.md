@@ -13,9 +13,8 @@
 
 ## stage1
 
-* name: ステージ1 あつめゲーム → ステージ2 よけゲーム
-* layout: manual
-* description: 1-1〜1-6 は キャラを うごかして たべものを あつめる ゲーム（スプライト・ばしょ・イベント・ランダム）。2-1〜2-4 は その ゲームに てきを たして、よけながら あつめる ゲームに するよ（速度・ライフ・くりかえし）。
+* name: ステージ1 あつめゲーム
+* description: キャラを うごかして たべものを あつめる ゲームを つくろう。（スプライト・ばしょ・イベント・ランダム）
 
 ### game1-1
 
@@ -24,7 +23,6 @@
 * type: tutorial
 * url: https://github.com/SUPERYOSSY/YOSSYLAB-CODE/game1-1
 * imageurl: https://raw.githubusercontent.com/SUPERYOSSY/YOSSYLAB-CODE/main/images/card-stage1.png
-* position: 0 0
 * tags: スプライト
 * allowcodecarryover: false
 * next: game1-2
@@ -36,7 +34,6 @@
 * type: tutorial
 * url: https://github.com/SUPERYOSSY/YOSSYLAB-CODE/game1-2
 * imageurl: https://raw.githubusercontent.com/SUPERYOSSY/YOSSYLAB-CODE/main/images/card-stage1.png
-* position: 1 0
 * tags: コントローラー
 * next: game1-3
 
@@ -47,7 +44,6 @@
 * type: tutorial
 * url: https://github.com/SUPERYOSSY/YOSSYLAB-CODE/game1-3
 * imageurl: https://raw.githubusercontent.com/SUPERYOSSY/YOSSYLAB-CODE/main/images/card-stage1.png
-* position: 2 0
 * tags: ばしょ（x と y）
 * next: game1-4
 
@@ -58,7 +54,6 @@
 * type: tutorial
 * url: https://github.com/SUPERYOSSY/YOSSYLAB-CODE/game1-4
 * imageurl: https://raw.githubusercontent.com/SUPERYOSSY/YOSSYLAB-CODE/main/images/card-stage1.png
-* position: 3 0
 * tags: イベント
 * next: game1-5
 
@@ -69,7 +64,6 @@
 * type: tutorial
 * url: https://github.com/SUPERYOSSY/YOSSYLAB-CODE/game1-5
 * imageurl: https://raw.githubusercontent.com/SUPERYOSSY/YOSSYLAB-CODE/main/images/card-stage1.png
-* position: 4 0
 * tags: ランダム
 * next: game1-6
 
@@ -80,10 +74,12 @@
 * type: tutorial
 * url: https://github.com/SUPERYOSSY/YOSSYLAB-CODE/game1-6
 * imageurl: https://raw.githubusercontent.com/SUPERYOSSY/YOSSYLAB-CODE/main/images/card-stage1.png
-* position: 5 0
 * tags: つくる
-* next: game2-1
-* edges: 5 1, 0 1
+
+## stage2
+
+* name: ステージ2 よけゲーム
+* description: てきを たして、よけながら あつめる ゲームに しよう。（速度・ライフ・くりかえし）
 
 ### game2-1
 
@@ -92,7 +88,6 @@
 * type: tutorial
 * url: https://github.com/SUPERYOSSY/YOSSYLAB-CODE/game2-1
 * imageurl: https://raw.githubusercontent.com/SUPERYOSSY/YOSSYLAB-CODE/main/images/card-stage2.png
-* position: 0 2
 * tags: 速度
 * next: game2-2
 
@@ -103,7 +98,6 @@
 * type: tutorial
 * url: https://github.com/SUPERYOSSY/YOSSYLAB-CODE/game2-2
 * imageurl: https://raw.githubusercontent.com/SUPERYOSSY/YOSSYLAB-CODE/main/images/card-stage2.png
-* position: 1 2
 * tags: ライフ
 * next: game2-3
 
@@ -114,7 +108,6 @@
 * type: tutorial
 * url: https://github.com/SUPERYOSSY/YOSSYLAB-CODE/game2-3
 * imageurl: https://raw.githubusercontent.com/SUPERYOSSY/YOSSYLAB-CODE/main/images/card-stage2.png
-* position: 2 2
 * tags: くりかえし
 * next: game2-4
 
@@ -125,5 +118,4 @@
 * type: tutorial
 * url: https://github.com/SUPERYOSSY/YOSSYLAB-CODE/game2-4
 * imageurl: https://raw.githubusercontent.com/SUPERYOSSY/YOSSYLAB-CODE/main/images/card-stage2.png
-* position: 3 2
 * tags: つくる
