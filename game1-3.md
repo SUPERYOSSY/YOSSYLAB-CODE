@@ -306,6 +306,10 @@ namespace checker {
     let shotNear: boolean[] = []     // そのビームが ボスに ふれて いたか
     let bulletIds: number[] = []     // これまでに 出てきた てきの弾
     let maxSpread = 0                // 同時に 出ていた てきの弾の 向きの 種類
+    // ステージ3（めいろ）
+    let placedStart = false          // プレイヤーが スタート（列1・行1）に おかれた
+    let hitWall = false              // プレイヤーが かべに ぶつかった
+    let maxGems = 0                  // いちばん 多かった ときの ほうせきタイルの 数
 
     //% blockHidden=true
     export function start(no: number) {
@@ -322,6 +326,24 @@ namespace checker {
         if (no >= 300) game.onUpdate(function () {
             if (!cleared) watchShots()
         })
+        // かべに ぶつかった しゅんかんは みじかいので、毎フレーム 見る
+        if (no >= 31 && no <= 35) game.onUpdate(function () {
+            if (!cleared) watchMaze()
+        })
+    }
+
+    // ステージ3: スタートに おかれたか、かべに ぶつかったか、ほうせきが いくつ あるか
+    function watchMaze() {
+        const p = firstOf(SpriteKind.Player)
+        if (!p) return
+        if (p.x == 24 && p.y == 24) placedStart = true
+        if (p.isHittingTile(CollisionDirection.Left) || p.isHittingTile(CollisionDirection.Right)
+            || p.isHittingTile(CollisionDirection.Top) || p.isHittingTile(CollisionDirection.Bottom)) hitWall = true
+        maxGems = Math.max(maxGems, gemsLeft())
+    }
+
+    function gemsLeft(): number {
+        return tiles.getTilesByType(sprites.dungeon.collectibleBlueCrystal).length
     }
 
     // 大きい（はば 24 いじょう）てき を ボスと みなす
@@ -454,6 +476,27 @@ namespace checker {
         if (no == 24) {
             // てきが 出る ゲームで、ライフが のこった まま スコア 10
             return info.score() >= 10 && seenEnemies.length >= 3 && lifeLeft()
+        }
+        // ---- ステージ3 めいろたんけんゲーム ----
+        if (no == 31) {
+            // スタートに おいた キャラを うごかして、かべに ぶつかった
+            return placedStart && hitWall
+        }
+        if (no == 32) {
+            // カメラが キャラを おいかけて うごいた（さいしょは まんなか 80, 60）
+            return !!p && (scene.cameraProperty(CameraProperty.X) != 80
+                || scene.cameraProperty(CameraProperty.Y) != 60)
+        }
+        if (no == 33) {
+            // ほうせきを 3こ とって、スコア 3。とった ほうせきは ゆかに かわった
+            return info.score() >= 3 && gemsLeft() <= maxGems - 3
+        }
+        if (no == 34 || no == 35) {
+            // ゴールで「勝ち」に なると ゲームが おわって バナーが 出せないので、
+            // ほうせきが あつまったら「勝ち」の がめんの もじを「MISSION CLEAR!」に かえておく
+            // （ゲームオーバーの がめんの フォントは 日本語が 出ないので 英語）
+            if (info.score() >= (no == 34 ? 3 : 5)) game.setGameOverMessage(true, "MISSION CLEAR!")
+            return false
         }
         // ---- チャレンジ1 シューティング（高学年）----
         if (no == 101) {

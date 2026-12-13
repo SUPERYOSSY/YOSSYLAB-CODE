@@ -119,3 +119,58 @@
 * url: https://github.com/SUPERYOSSY/YOSSYLAB-CODE/game2-4
 * imageurl: https://raw.githubusercontent.com/SUPERYOSSY/YOSSYLAB-CODE/main/images/card-stage2.png
 * tags: つくる
+
+## stage3
+
+* name: ステージ3 めいろたんけんゲーム
+* description: タイルマップで めいろを つくって、ほうせきを あつめながら ゴールを めざそう。（タイルマップ・カメラ・タイルの イベント）
+
+### game3-1
+
+* name: 3-1 めいろを あるこう
+* description: タイルマップの めいろに キャラを おいて、あるいてみよう
+* type: tutorial
+* url: https://github.com/SUPERYOSSY/YOSSYLAB-CODE/game3-1
+* imageurl: https://raw.githubusercontent.com/SUPERYOSSY/YOSSYLAB-CODE/main/images/card-stage3.png
+* tags: タイルマップ
+* allowcodecarryover: false
+* next: game3-2
+
+### game3-2
+
+* name: 3-2 カメラで おいかけよう
+* description: 大きな めいろでも、カメラで キャラを おいかけよう
+* type: tutorial
+* url: https://github.com/SUPERYOSSY/YOSSYLAB-CODE/game3-2
+* imageurl: https://raw.githubusercontent.com/SUPERYOSSY/YOSSYLAB-CODE/main/images/card-stage3.png
+* tags: カメラ
+* next: game3-3
+
+### game3-3
+
+* name: 3-3 ほうせきを あつめよう
+* description: タイルに さわったら スコアを ふやして、ほうせきを けそう
+* type: tutorial
+* url: https://github.com/SUPERYOSSY/YOSSYLAB-CODE/game3-3
+* imageurl: https://raw.githubusercontent.com/SUPERYOSSY/YOSSYLAB-CODE/main/images/card-stage3.png
+* tags: タイルの イベント
+* next: game3-4
+
+### game3-4
+
+* name: 3-4 ゴールを めざそう
+* description: かいだんで かち！ じかん せいげんも つけよう
+* type: tutorial
+* url: https://github.com/SUPERYOSSY/YOSSYLAB-CODE/game3-4
+* imageurl: https://raw.githubusercontent.com/SUPERYOSSY/YOSSYLAB-CODE/main/images/card-stage3.png
+* tags: ゲームの おわり
+* next: game3-5
+
+### game3-5
+
+* name: 3-5 じぶんの めいろゲームに しよう
+* description: こたえは ない！ めいろを かきかえて じぶんの ゲームに しよう
+* type: tutorial
+* url: https://github.com/SUPERYOSSY/YOSSYLAB-CODE/game3-5
+* imageurl: https://raw.githubusercontent.com/SUPERYOSSY/YOSSYLAB-CODE/main/images/card-stage3.png
+* tags: つくる
