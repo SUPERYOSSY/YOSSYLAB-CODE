@@ -131,6 +131,7 @@ scene.onOverlapTile(SpriteKind.Player, sprites.dungeon.collectibleBlueCrystal, f
 ```customts
 namespace checker {
     let cleared = false
+    let mission = 0                  // いま 見はって いる ミッション番号
     const BannerKind = SpriteKind.create()
     // 見はって いる あいだに おぼえて おく こと
     let seenEnemies: number[] = []   // これまでに 出てきた てきの 番号
@@ -151,20 +152,24 @@ namespace checker {
     let placedStart = false          // プレイヤーが スタート（列1・行1）に おかれた
     let hitWall = false              // プレイヤーが かべに ぶつかった
     let maxGems = 0                  // いちばん 多かった ときの ほうせきタイルの 数
+    // チャレンジ4（横スクロールアクション）
+    let firstMapWidth = -1           // さいしょの タイルマップの はば（ピクセル）
+    let stageChanged = false         // タイルマップが つぎの ステージに かわった
 
     //% blockHidden=true
     export function start(no: number) {
+        mission = no
         game.onUpdateInterval(250, function () {
             if (cleared) return
             observe()
             if (check(no)) {
                 cleared = true
-                // チャレンジ2 は 主人公が 左下に いるので、上に 出す
-                celebrate(no >= 200 && no < 300)
+                // チャレンジ2・4 は 主人公が 下の ほうに いるので、上に 出す
+                celebrate((no >= 200 && no < 300) || no >= 400)
             }
         })
         // ビームが ボスに 当たって 消えたかは、毎フレーム 見ないと わからない
-        if (no >= 300) game.onUpdate(function () {
+        if (no >= 300 && no < 400) game.onUpdate(function () {
             if (!cleared) watchShots()
         })
         // かべに ぶつかった しゅんかんは みじかいので、毎フレーム 見る
@@ -259,6 +264,15 @@ namespace checker {
             if (vxs.indexOf(s.vx) < 0) vxs.push(s.vx)
         }
         maxSpread = Math.max(maxSpread, vxs.length)
+        // チャレンジ4: タイルマップの はばが かわったら、つぎの ステージに 進んだ
+        if (mission >= 400) {
+            const tm = game.currentScene().tileMap
+            if (tm) {
+                const w = tm.areaWidth()
+                if (firstMapWidth < 0) firstMapWidth = w
+                else if (w != firstMapWidth) stageChanged = true
+            }
+        }
     }
 
     function lifeLeft(): boolean {
@@ -393,6 +407,23 @@ namespace checker {
         if (no == 304) {
             // じぶんの ボスバトルで、ライフを のこして ボスに 8かい 当てた
             return bossHits >= 8 && bulletIds.length >= 1 && lifeLeft()
+        }
+        // ---- チャレンジ4 横スクロールアクション（高学年）----
+        if (no == 401) {
+            // 重力で 地面に 立ち、ジャンプして 1だん 高い 足場（下の はしが 96 より 上）に 乗った
+            return !!p && p.isHittingTile(CollisionDirection.Bottom) && p.bottom <= 96
+        }
+        if (no == 402) {
+            // コインを 3まい とって、マグマで ライフが へった
+            return info.score() >= 3 && info.hasLife() && info.life() < maxLife
+        }
+        if (no == 403) {
+            // とびらで つぎの ステージに 進んだ
+            return stageChanged
+        }
+        if (no == 404) {
+            // じぶんの アクションで、ステージ2に 進んで、コインを あわせて 10まい
+            return stageChanged && info.score() >= 10
         }
         return false
     }

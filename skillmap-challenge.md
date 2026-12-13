@@ -1,7 +1,7 @@
 # yossylab-code-challenge
 
 * name: ゲームづくりラボコード チャレンジ編
-* description: 高学年向け。シューティング・ジャンプアクション・ボスバトルを作りながら、イベント・変数・条件分岐・関数・くりかえしを学ぼう。ヒントを見る前に、まず自分で考えてみよう。
+* description: 高学年向け。シューティング・ジャンプアクション・ボスバトル・横スクロールアクションを作りながら、イベント・変数・条件分岐・関数・くりかえしを学ぼう。ヒントを見る前に、まず自分で考えてみよう。
 * allowcodecarryover: true
 * bannerurl: https://raw.githubusercontent.com/SUPERYOSSY/YOSSYLAB-CODE/main/images/card-c1.png
 * backgroundurl: https://raw.githubusercontent.com/SUPERYOSSY/YOSSYLAB-CODE/main/images/bg-challenge.png
@@ -144,4 +144,49 @@
 * type: tutorial
 * url: https://github.com/SUPERYOSSY/YOSSYLAB-CODE/challenge3-4
 * imageurl: https://raw.githubusercontent.com/SUPERYOSSY/YOSSYLAB-CODE/main/images/card-c3.png
+* tags: 自由制作
+
+## challenge4
+
+* name: チャレンジ4 横スクロールアクション
+* description: タイルマップのステージを走ってジャンプ！ コインを集めて扉からステージ2へ。（タイルマップ・もし・変数）
+
+### challenge4-1
+
+* name: C4-1 足場とジャンプ
+* description: タイルマップの足場に、重力とジャンプで乗ろう
+* type: tutorial
+* url: https://github.com/SUPERYOSSY/YOSSYLAB-CODE/challenge4-1
+* imageurl: https://raw.githubusercontent.com/SUPERYOSSY/YOSSYLAB-CODE/main/images/card-c4.png
+* tags: タイルマップ・もし
+* allowcodecarryover: false
+* next: challenge4-2
+
+### challenge4-2
+
+* name: C4-2 コインとマグマ
+* description: タイルにさわったときの動きを作ろう
+* type: tutorial
+* url: https://github.com/SUPERYOSSY/YOSSYLAB-CODE/challenge4-2
+* imageurl: https://raw.githubusercontent.com/SUPERYOSSY/YOSSYLAB-CODE/main/images/card-c4.png
+* tags: タイルのイベント
+* next: challenge4-3
+
+### challenge4-3
+
+* name: C4-3 扉でステージ2へ
+* description: 変数でステージを覚えて、次のステージに進もう
+* type: tutorial
+* url: https://github.com/SUPERYOSSY/YOSSYLAB-CODE/challenge4-3
+* imageurl: https://raw.githubusercontent.com/SUPERYOSSY/YOSSYLAB-CODE/main/images/card-c4.png
+* tags: 変数・もし〜でなければ
+* next: challenge4-4
+
+### challenge4-4
+
+* name: C4-4 オリジナルアクション
+* description: 敵・2段ジャンプ・ステージの描きかえで、自分だけのアクションに
+* type: tutorial
+* url: https://github.com/SUPERYOSSY/YOSSYLAB-CODE/challenge4-4
+* imageurl: https://raw.githubusercontent.com/SUPERYOSSY/YOSSYLAB-CODE/main/images/card-c4.png
 * tags: 自由制作
